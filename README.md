@@ -186,7 +186,3 @@ To avoid any unexpected charges after your presentation:
 cd C:\Users\Mustak\secure-doc-vault\terraform
 terraform destroy -auto-approve
 ```
-
-## 📄 License 
-
-Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
