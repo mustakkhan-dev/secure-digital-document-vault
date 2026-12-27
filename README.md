@@ -81,40 +81,6 @@ secure-doc-vault/
 
 ---
 
-## ⚡ Quick Start: Running & Demonstrating Locally (Phase 1 & 2)
-
-The project includes an **out-of-the-box Interactive Demo Mode** that allows you to preview, test, and demonstrate all vault workflows right in your browser immediately:
-
-1. Open PowerShell and navigate to the project root:
-   ```powershell
-   cd C:\Users\Mustak\secure-doc-vault
-   ```
-
-2. Run the automated backend test suite:
-   ```powershell
-   cd backend
-   node --test tests/documents.test.js
-   cd ..
-   ```
-
-3. Launch the local web server to test the frontend:
-   ```powershell
-   # Using Python 3's built-in webserver:
-   python -m http.server 8000 --directory frontend
-   # Or using Node npx:
-   # npx.cmd serve frontend -l 8000
-   ```
-4. Open your browser and visit:
-   ```text
-   http://localhost:8000/index.html
-   ```
-5. Click **"Sign In"** (or use any email like `student@university.edu` and password). You will enter the dashboard with pre-loaded mock credentials, where you can:
-   - Upload new documents (with automatic MIME validation and size checks).
-   - Generate revocable time-limited sharing links and test them in `shared.html`.
-   - Inspect the real-time **Security Activity History** in `activity.html`.
-
----
-
 ## ☁️ Deploying to AWS via Terraform (Phases 3–9)
 
 When you are ready to provision your live AWS cloud infrastructure:
@@ -142,27 +108,6 @@ terraform plan
 # Deploy infrastructure to AWS (takes ~2 minutes)
 terraform apply -auto-approve
 ```
-
-### Step 3: Connect Frontend to Your Live Cloud Resources
-Terraform will display outputs:
-- `cognito_user_pool_id`
-- `cognito_client_id`
-- `api_gateway_endpoint`
-
-Copy these values into `frontend/js/config.js`:
-```javascript
-export const CONFIG = {
-  awsRegion: 'ap-south-1', // Your chosen region
-  cognito: {
-    userPoolId: '<your-cognito-user-pool-id>',
-    clientId: '<your-cognito-client-id>',
-  },
-  apiBaseUrl: '<your-api-gateway-endpoint>',
-  enableDemoMode: false, // Switch to false for live AWS production!
-};
-```
-
----
 
 ## 🧪 Comprehensive Test Plan
 
